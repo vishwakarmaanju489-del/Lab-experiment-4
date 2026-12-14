@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Dashboard</title>
+  <style>
+    /* 1. Reusable CSS Design Tokens (Light Mode Default) */
+    :root {
+      --primary-color: #2563eb;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #1e293b;
+      --muted-text: #64748b;
+      --border-color: #e2e8f0;
+      --accent-urgent: #ef4444;
+      --spacing-sm: 0.75rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2rem;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --transition-speed: 0.3s;
+    }
+
+    /* 2. Dark Mode Theme Tokens */
+    [data-theme="dark"] {
+      --primary-color: #60a5fa;
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f1f5f9;
+      --muted-text: #94a3b8;
+      --border-color: #334155;
+      --shadow: 0 4px 10px -1px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: var(--spacing-sm) var(--spacing-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+      transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color var(--transition-speed) ease;
+    }
+
+    nav a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Buttons & Hover Effects */
+    .btn {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color var(--transition-speed) ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    /* Dashboard Grid */
+    main {
+      max-width: 1200px;
+      margin: var(--spacing-lg) auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-md);
+    }
+
+    /* 3. Container Query Wrapper */
+    .card-container {
+      container-type: inline-size;
+    }
+
+    /* Entrance Animation */
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dashboard Cards */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--spacing-md);
+      box-shadow: var(--shadow);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      animation: cardEntrance 0.5s ease-out forwards;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--primary-color);
+    }
+
+    .card p {
+      color: var(--muted-text);
+      font-size: 0.95rem;
+    }
+
+    .urgent-badge {
+      display: inline-block;
+      background-color: var(--accent-urgent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    /* 3. Modern CSS: :has() Selector to highlight card with urgent badge */
+    .card:has(.urgent-badge) {
+      border: 2px solid var(--accent-urgent);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+    }
+
+    /* 3. Modern CSS: @container Query */
+    @container (min-width: 380px) {
+      .card {
+        flex-direction: row;
+        align-items: center;
+      }
+      .card-content {
+        flex: 1;
+      }
+    }
+
+    /* 3. Accessibility: Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">🎓 SmartUni Campus</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#clubs">Clubs</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+    </nav>
+    <button class="btn" id="themeToggle" aria-label="Toggle Dark Mode">🌙 Dark Mode</button>
+  </header>
+
+  <!-- Dashboard Section -->
+  <main id="home">
+    <section class="dashboard-grid">
+
+      <!-- Card 1: Campus Events -->
+      <div class="card-container" id="events">
+        <article class="card">
+          <div class="card-content">
+            <h2>📅 Campus Events</h2>
+            <p>Annual Tech Fest & Hackathon starts this Friday at the Main Auditorium.</p>
+          </div>
+          <button class="btn">View Events</button>
+        </article>
+      </div>
+
+      <!-- Card 2: Student Clubs -->
+      <div class="card-container" id="clubs">
+        <article class="card">
+          <div class="card-content">
+            <h2>🎭 Student Clubs</h2>
+            <p>Join Coding, Robotics, Music, and Photography clubs. Registrations open!</p>
+          </div>
+          <button class="btn">Explore Clubs</button>
+        </article>
+      </div>
+
+      <!-- Card 3: Announcements (Highlighted via :has()) -->
+      <div class="card-container">
+        <article class="card">
+          <div class="card-content">
+            <span class="urgent-badge">URGENT</span>
+            <h2>📢 Announcements</h2>
+            <p>Mid-semester exam timetable has been updated. Check your portal immediately.</p>
+          </div>
+          <button class="btn">Read Notice</button>
+        </article>
+      </div>
+
+      <!-- Card 4: Campus Services -->
+      <div class="card-container" id="services">
+        <article class="card">
+          <div class="card-content">
+            <h2>🛠️ Campus Services</h2>
+            <p>Access Digital Library, Wi-Fi Helpdesk, Hostel Support, and Bus Timings.</p>
+          </div>
+          <button class="btn">Open Services</button>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Theme Toggle Script -->
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    const htmlElement = document.documentElement;
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = htmlElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        htmlElement.removeAttribute('data-theme');
+        toggleBtn.textContent = '🌙 Dark Mode';
+      } else {
+        htmlElement.setAttribute('data-theme', 'dark');
+        toggleBtn.textContent = '☀️ Light Mode';
+      }
+    });
+  </script>
+
+</body>
+</html>
